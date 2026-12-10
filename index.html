@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대희궁전 : 후궁으로 살아남기 · 입궁 안내서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"YiSunShin";src:url("assets/fonts/yisun.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"FeiYang";src:url("assets/fonts/feiyang.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{
+  --paper:#EEE7E3; --paper-2:#E3D8D2; --sheet:#F6F1EE; --ink:#2B1E18; --muted:#5E4D42; --line:rgba(43,30,24,.12);
+  --lac:#A3301C; --lac-deep:#7E2414; --on-lac:#FBF3E8; --on-lac-muted:#EFD6C8;
+  --display:"YiSunShin","Nanum Myeongjo",serif; --body:"Nanum Myeongjo",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:21px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25}
+strong{font-weight:700;color:var(--lac)}
+.d{font-family:var(--body)} /* YiSunShin's digits read as letters */
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:2px solid var(--lac);outline-offset:4px}
+
+/* top reading progress hairline */
+.read-bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--lac);transform-origin:left center;transform:scaleX(0);z-index:100;pointer-events:none}
+
+/* hero: full-height left vertical photo ribbon + calligraphy + unchanged right copy + subtle arrow */
+.hero{background:var(--paper);min-height:100vh;position:relative;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:clamp(360px,33.5vw,490px) minmax(0,600px);justify-content:center;column-gap:clamp(80px,8.5vw,136px);min-height:100vh}
+.hero-ribbon{grid-column:1;position:relative;overflow:hidden;min-height:100vh;background:#4A3B31}
+.hero-ribbon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:17% 50%}
+.hero-wash{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(88,62,32,.48) 0%,rgba(182,146,74,.26) 48%,rgba(228,200,126,.14) 100%);
+}
+.hero-poem{
+  position:absolute;top:0;bottom:0;left:14px;z-index:2;pointer-events:none;
+  writing-mode:vertical-rl;
+  font-family:"FeiYang","Nanum Myeongjo",serif;
+  font-size:clamp(42px,6vh,62px);
+  line-height:1.18;
+  letter-spacing:.12em;
+  color:rgba(232,223,198,.92);
+  text-shadow:0 2px 8px rgba(34,20,10,.34);
+  padding:28px 0;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.hero-poem p{margin:0;white-space:nowrap}
+.hero-text{grid-column:2;align-self:center;display:flex;flex-direction:column;padding:64px 0 84px}
+.hero-headbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;margin-bottom:32px;border-top:2px solid var(--lac);border-bottom:1px solid var(--line);font-size:16px;color:var(--muted)}
+.hero-headbar .meta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-headbar .seal{width:36px;height:36px;flex-shrink:0;border:1.5px solid var(--lac);color:var(--lac);display:grid;place-items:center;font-family:var(--display);font-size:15px;line-height:1}
+.hero h1{font-size:clamp(60px,6.4vw,98px);line-height:1.12;color:var(--lac);margin-bottom:16px}
+.hero .sub{font-size:26px;line-height:1.5;margin-bottom:24px;max-width:22em}
+.hero .lead{color:var(--muted);max-width:24em}
+.scroll-cue{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;
+  width:40px;height:40px;display:grid;place-items:center;
+  color:var(--ink);opacity:.6;
+  transition:opacity .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+}
+.scroll-cue:hover{opacity:.82;color:var(--lac);transform:translate(-50%,3px)}
+
+/* contents + chapters */
+.world{padding:120px 0 72px}
+.world .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:88px}
+.mtoc{display:none}
+.toc{position:sticky;top:32px;align-self:start}
+.toc h2{font-size:40px;margin-bottom:20px}
+.toc ol{list-style:none;border-top:1px solid var(--line)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:12px 0 12px 10px;margin-left:-10px;border-left:2px solid transparent;font-size:20px;line-height:1.5;transition:color .2s var(--ease),border-color .25s var(--ease),padding-left .25s var(--ease)}
+.toc a:hover{color:var(--lac)}
+.toc a.is-cur{color:var(--lac);font-weight:700;border-left-color:var(--lac);padding-left:14px}
+.toc b{font-weight:400;color:var(--lac)}
+.chapter{padding:56px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;scroll-margin-top:24px}
+.chapter:first-child{border-top:0;padding-top:0}
+.k{font-size:44px;line-height:1.2;color:var(--lac);font-family:var(--body),serif}
+.chapter h3{font-size:clamp(40px,3.8vw,54px);margin-bottom:12px}
+.chapter .sub{font-size:24px;line-height:1.5;margin-bottom:20px}
+.chapter p.t{color:var(--muted);max-width:36em}
+.chapter figure{margin-top:32px}
+.chapter figure img{width:100%;aspect-ratio:2.4/1;object-fit:cover;border-radius:2px}
+
+/* section heads */
+.sec{scroll-margin-top:24px}
+.sec-head{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:start;margin-bottom:72px}
+.sec-head h2{font-size:clamp(48px,5vw,76px);line-height:1.15}
+.sec-head .sub{font-size:25px;line-height:1.5;margin-top:16px}
+.sec-head p.t{color:var(--muted);padding-top:12px}
+.sub-h{font-size:clamp(32px,3vw,42px);margin-bottom:32px}
+
+/* rank: left-aligned stepped pyramid */
+.rank{background:var(--paper-2);padding:120px 0 0;border-top:1px solid var(--line)}
+.pyramid{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:120px}
+.tier-row{display:flex;align-items:center}
+.tier{
+  width:var(--w);flex-shrink:0;
+  display:grid;grid-template-columns:168px minmax(0,1fr) auto;
+  gap:24px;align-items:center;
+  background:var(--tb);border:1px solid var(--line);border-left:3px solid var(--lac);
+  border-radius:2px;padding:22px 28px;text-align:left;
+}
+.tier .r-col{display:flex;align-items:center;gap:12px}
+.tier .crown{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+.tier .r{font-family:var(--display);font-size:32px;line-height:1.2;color:var(--lac)}
+.tier .r .d{font-size:.86em}
+.tier .alias{font-size:17px;line-height:1.45;color:var(--lac);margin-bottom:4px}
+.tier p.t{font-size:19px;line-height:1.65;color:var(--muted)}
+.tier .who{display:flex;gap:14px;flex-shrink:0}
+.tier .who figure{width:68px;text-align:center}
+.tier .who img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin:0 auto 4px}
+.tier .who figcaption{font-size:16px;line-height:1.25;color:var(--ink)}
+.t1{--w:54%;--tb:var(--lac);border-color:var(--lac);color:var(--on-lac)}
+.t1 .r,.t1 p.t,.t1 strong,.t1 .who figcaption{color:var(--on-lac)}
+.t1 .who img{border-color:rgba(251,243,232,.45)}
+.t2{--w:63%;--tb:#F0DDD6}
+.t3{--w:72%;--tb:#F2E3DD}
+.t4{--w:81%;--tb:#F4E8E3}
+.t5{--w:90%;--tb:#F5EDE9}
+.t6{--w:100%;--tb:#F7F2F0}
+.tier-rail{flex:1;display:flex;align-items:center;gap:12px;padding-left:16px;min-width:0}
+.tier-rail::before{content:"";flex:1;height:1px;border-top:1px dashed rgba(43,30,24,.22)}
+.tier-rail span{font-size:15px;color:var(--muted);white-space:nowrap;opacity:.78}
+
+.factors{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px 64px;margin-bottom:120px}
+.factors .pull{font-family:var(--display);font-size:34px;line-height:1.45;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards p{background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:28px;font-size:20px;line-height:1.75;color:var(--muted)}
+.factors .sum{grid-column:2;padding:28px 0 0;border-top:1px solid rgba(43,30,24,.25);font-size:23px;line-height:1.7}
+
+.process{margin-bottom:112px}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin-bottom:24px}
+.node{background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:24px 28px}
+.node b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.3;color:var(--lac);margin-bottom:8px}
+.node span{display:block;font-size:20px;line-height:1.7;color:var(--muted)}
+.node.top{background:var(--lac);border-color:var(--lac)}
+.node.top b,.node.top span,.node.top strong{color:var(--on-lac)}
+.arrow{display:grid;place-items:center;color:var(--lac)}
+.chain-note{font-size:20px;color:var(--muted);margin-bottom:40px}
+.warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.warn{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;border:1px solid rgba(163,48,28,.35);border-radius:2px;padding:24px 28px;font-size:20px;line-height:1.75}
+.warn svg{color:var(--lac);margin-top:6px}
+
+/* punishments band */
+.penalty{background:var(--lac);color:var(--on-lac);padding:72px 0 80px}
+.penalty h3{font-size:44px;margin-bottom:40px}
+.pen{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.pen li{background:var(--pb);min-height:var(--ph);padding:24px 24px 28px;border-radius:2px;display:flex;flex-direction:column;justify-content:flex-end}
+.pen img{width:104px;height:104px;margin:0 0 12px -12px}
+.pen i{font-style:normal;font-size:18px;color:var(--on-lac-muted)}
+.pen b{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1.2;margin:4px 0 10px}
+.pen span{display:block;font-size:19px;line-height:1.6;color:var(--on-lac-muted)}
+.p1{--pb:#8F2918;--ph:360px}
+.p2{--pb:#7C2314;--ph:384px}
+.p3{--pb:#681D10;--ph:408px}
+.p4{--pb:#52170C;--ph:432px}
+.p5{--pb:#3B1008;--ph:456px}
+
+/* leads: tabbed stage */
+.leads{padding:120px 0}
+.cast{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:40px}
+.cast-list{display:flex;flex-direction:column;gap:4px}
+.grp{font-size:18px;color:var(--lac);margin:20px 0 4px}
+.grp:first-child{margin-top:0}
+.cast-list [role=tab]{text-align:left;font-family:var(--display);font-size:26px;line-height:1.3;padding:8px 16px;border-radius:2px;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.cast-list [role=tab]:hover{background:rgba(163,48,28,.08)}
+.cast-list [role=tab][aria-selected=true]{background:var(--lac);color:var(--on-lac)}
+.stage{display:flex;flex-direction:column;min-width:0}
+.slides{display:grid}
+.slide{grid-area:1/1;visibility:hidden;opacity:0;transform:translateX(10px);pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s linear .28s}
+.slide.is-on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .32s var(--ease),transform .32s var(--ease),visibility 0s}
+.slide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:2px;margin-bottom:24px}
+.slide h3{font-size:46px;line-height:1.2}
+.slide .who{font-size:20px;color:var(--lac);margin:6px 0 12px}
+.slide p.t{color:var(--muted);max-width:40em}
+.stage-nav{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.stage-nav button{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(43,30,24,.25);border-radius:2px;transition:border-color .2s var(--ease),color .2s var(--ease)}
+.stage-nav button:hover{border-color:var(--lac);color:var(--lac)}
+.count{font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto}
+
+/* supporting cast */
+.extras{padding:0 0 128px}
+.roll{list-style:none;border-top:2px solid var(--ink)}
+.roll li{display:grid;grid-template-columns:56px 112px minmax(0,1fr);gap:20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.roll img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.roll b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.3}
+.roll span{font-size:20px;color:var(--muted);line-height:1.5}
+
+footer{background:var(--ink);color:#D9CCBE;padding:56px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer img{width:200px}
+footer p{font-family:var(--display);font-size:26px;color:var(--paper)}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:340px minmax(0,1fr);column-gap:64px;padding:0 36px}
+  .hero-text{padding:48px 0 72px}
+  .factors{grid-template-columns:1fr}
+  .factors .sum{grid-column:auto}
+  .tier{width:100%;grid-template-columns:156px minmax(0,1fr) auto}
+  .tier-rail{display:none}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero{min-height:auto}
+  .hero-grid{grid-template-columns:1fr;min-height:auto;padding:0}
+  /* mobile cover: whole photo at its own ratio, poem as a small horizontal line under it */
+  .hero-ribbon{grid-column:1;min-height:0;margin:20px 20px 0;overflow:visible;background:none}
+  .hero-ribbon>img{position:static;display:block;height:auto;aspect-ratio:1536/640;object-position:50% 50%}
+  .hero-wash{bottom:auto;aspect-ratio:1536/640}
+  .hero-poem{position:static;writing-mode:horizontal-tb;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:clamp(13px,3.9vw,16px);line-height:1.5;letter-spacing:.02em;color:var(--muted);text-shadow:none;padding:12px 0 0}
+  .hero-text{grid-column:1;padding:36px 20px 64px;max-width:none}
+  .hero-headbar{margin-bottom:20px;font-size:15px}
+  .hero .sub{font-size:22px;margin-bottom:18px}
+  .hero .lead{max-width:none}
+  .world{padding:72px 0 40px}
+  .world .wrap{grid-template-columns:1fr;gap:24px}
+  .toc{position:static}
+  .toc h2{font-size:34px}
+  .chapter{grid-template-columns:1fr;gap:4px;padding:40px 0}
+  .chapter:first-child{padding-top:16px}
+  .k{font-size:32px}
+  .chapter .sub{font-size:21px}
+  .sec-head{grid-template-columns:1fr;gap:8px;margin-bottom:48px}
+  .sec-head .sub{font-size:21px}
+  .rank{padding-top:80px}
+  .pyramid{margin-bottom:80px}
+  .tier{grid-template-columns:1fr;gap:12px;padding:18px 20px;width:var(--mw,100%)}
+  .t1{--mw:76%}.t2{--mw:82%}.t3{--mw:87%}.t4{--mw:92%}.t5{--mw:96%}.t6{--mw:100%}
+  .tier .r{font-size:28px}
+  .tier p.t{font-size:18px}
+  .factors{gap:24px;margin-bottom:80px}
+  .factors .pull{font-size:28px}
+  .cards{grid-template-columns:1fr}
+  .cards p{padding:20px;font-size:18px}
+  .factors .sum{font-size:20px}
+  .chain{grid-template-columns:1fr;gap:0}
+  .arrow{height:40px}
+  .arrow svg{transform:rotate(90deg)}
+  .node{padding:20px}
+  .warns{grid-template-columns:1fr}
+  .warn{padding:20px;font-size:18px}
+  .penalty{padding:56px 0 64px}
+  .penalty h3{font-size:34px;margin-bottom:24px}
+  .pen{grid-template-columns:1fr;gap:4px}
+  .pen li{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:16px 20px;margin-left:calc((5 - var(--n)) * 12px)}
+  .pen img{width:56px;height:56px;margin:0 0 0 -8px;grid-row:span 3;align-self:center}
+  .pen b{font-size:28px;margin:0}
+  .pen span{font-size:17px}
+  .leads{padding:80px 0}
+  .cast{grid-template-columns:1fr;gap:20px;padding:20px}
+  .cast-list{flex-direction:row;flex-wrap:wrap;gap:4px 4px}
+  .grp{width:100%;margin:8px 0 0}
+  .cast-list [role=tab]{font-size:21px;padding:6px 12px}
+  .slide h3{font-size:36px}
+  .slide .who{font-size:18px}
+  .slide p.t{font-size:17px}
+  .slide img{aspect-ratio:3/2;margin-bottom:16px}
+  .extras{padding-bottom:80px}
+  .roll li{grid-template-columns:48px minmax(0,1fr);gap:4px 16px;align-items:start}
+  .roll img{width:48px;height:48px;grid-row:span 2}
+  .roll b{font-size:23px}
+  .roll span{font-size:16px}
+  /* mobile: sticky horizontal contents bar replaces the tall list */
+  .toc{display:none}
+  .mtoc{display:block;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+  .mtoc-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 20px;font-size:17px;text-align:left}
+  .mtoc-cur{flex:1;min-width:0;font-weight:700;color:var(--lac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtoc-cur b{font-weight:400;margin-right:8px}
+  .mtoc-n{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mtoc-btn svg{flex-shrink:0;color:var(--lac);transition:transform .25s var(--ease)}
+  .mtoc-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+  .mtoc-btn:focus-visible,.mtoc a:focus-visible{outline:2px solid var(--lac);outline-offset:-2px}
+  .mtoc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:4px 20px 12px;border-top:1px solid var(--line)}
+  .mtoc ol[hidden]{display:none}
+  .mtoc li{border-bottom:1px solid var(--line)}
+  .mtoc a{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;white-space:nowrap}
+  .mtoc b{font-weight:400;color:var(--lac)}
+  .mtoc a.is-cur{color:var(--lac);font-weight:700}
+  .chapter,.sec{scroll-margin-top:72px}
+  /* chapter and section heads: hanja number beside the title */
+  .chapter,.sec-head{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:0}
+  .chapter>div,.sec-head>div{display:contents}
+  .chapter>div>*,.sec-head>div>*,.sec-head>p.t{grid-column:1/-1}
+  .chapter>div>h3,.sec-head>div>h2{grid-column:2;grid-row:1;align-self:baseline}
+  .chapter .k,.sec-head .k{grid-row:1;align-self:baseline}
+  .sec-head .sub{margin-top:8px}
+  .sec-head p.t{padding-top:16px}
+  /* rank tiers: name and faces on one line, description below */
+  .tier{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r who" "t t";column-gap:12px;row-gap:8px;align-items:center}
+  .tier>.r-col{grid-area:r}
+  .tier>div:nth-child(2){grid-area:t}
+  .tier>.who{grid-area:who;gap:8px}
+  .tier .who figure{width:48px}
+  .tier .who img{width:44px;height:44px;margin-bottom:2px}
+  .tier .who figcaption{font-size:14px}
+  .tier .crown{width:30px;height:30px}
+  /* character names: one scrolling row, swipe the card */
+  .cast-list{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none;position:relative;align-items:center}
+  .cast-list::-webkit-scrollbar{display:none}
+  .grp{width:auto;flex-shrink:0;margin:0 2px 0 14px;font-size:15px;white-space:nowrap}
+  .grp:first-child{margin-left:0}
+  .cast-list [role=tab]{flex-shrink:0;white-space:nowrap;min-height:44px}
+  .slides{touch-action:pan-y}
+  /* card arrows and count sit on the photo, translucent */
+  .stage{position:relative;overflow:hidden}
+  .stage-nav{position:absolute;top:0;left:0;right:0;aspect-ratio:3/2;margin:0;padding:0;border:0;justify-content:space-between;pointer-events:none}
+  .stage-nav button{pointer-events:auto;width:44px;height:44px;border:0;color:rgba(251,243,232,.72)}
+  .stage-nav button:hover{color:#FBF3E8}
+  .stage-nav button:focus-visible{outline:2px solid #FBF3E8;outline-offset:-6px}
+  .stage-nav button svg{width:22px;height:22px;filter:drop-shadow(0 0 2px rgba(20,12,6,.7))}
+  .stage-nav .count{position:absolute;right:10px;bottom:8px;margin:0;font-size:12px;color:rgba(251,243,232,.78);text-shadow:0 0 3px rgba(20,12,6,.85)}
+  .stage.nudge .slides{animation:castNudge 1s var(--ease) 1}
+  @keyframes castNudge{0%,100%{transform:none}35%{transform:translateX(-28px)}}
+  /* character names: all ten visible, one row per group */
+  .cast{padding:16px;gap:16px}
+  .cast-list{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px;overflow:visible;margin:0;padding:0}
+  .grp,.grp:first-child{grid-column:1;width:auto;margin:0;font-size:13px;line-height:1.3;white-space:normal;align-self:center}
+  .cast-list [role=tab]{text-align:center;padding:0 2px;font-size:16px;min-height:40px}
+  /* rank section: smaller type so the pyramid reads at a glance */
+  .rank{padding-top:64px}
+  .sub-h{font-size:26px;margin-bottom:20px}
+  .pyramid{margin-bottom:56px}
+  .tier{padding:12px 16px;row-gap:4px}
+  .tier .r{font-size:23px}
+  .tier .crown{width:26px;height:26px}
+  .tier .alias{font-size:14px;margin-bottom:2px}
+  .tier p.t{font-size:15px;line-height:1.6}
+  .tier .who figure{width:40px}
+  .tier .who img{width:36px;height:36px}
+  .tier .who figcaption{font-size:13px}
+  .factors{gap:16px;margin-bottom:56px}
+  .factors .pull{font-size:22px}
+  .cards{gap:8px}
+  .cards p{padding:14px 16px;font-size:15px;line-height:1.7}
+  .factors .sum{font-size:17px;padding-top:16px}
+  .node{padding:14px 16px}
+  .node b{font-size:22px;margin-bottom:4px}
+  .node span{font-size:15px}
+  .arrow{height:28px}
+  .chain-note{font-size:15px;margin-bottom:24px}
+  .warns{gap:8px}
+  .warn{grid-template-columns:20px minmax(0,1fr);gap:10px;padding:14px 16px;font-size:15px;line-height:1.7}
+  .penalty{padding:44px 0 52px}
+  .penalty h3{font-size:26px;margin-bottom:18px}
+  .pen li{padding:12px 16px;grid-template-columns:40px minmax(0,1fr)}
+  .pen img{width:44px;height:44px}
+  .pen i{font-size:14px}
+  .pen b{font-size:21px}
+  .pen span{font-size:15px;line-height:1.55}
+  footer img{width:160px}
+  footer p{font-size:21px}
+}
+.cast-list [role=tab],.cast h3,.roll b{font-family:var(--body);font-weight:700}
+.rumor{display:block;font-size:16px;line-height:1.6;color:var(--muted);margin-top:12px;font-style:normal;max-width:40em}
+.roll .rumor{font-size:16px;margin-top:2px;opacity:.85}
+@media (max-width:760px){.rumor,.roll .rumor{font-size:13px;line-height:1.55}.roll .rumor{margin-top:6px;opacity:1}}
+.roll span{display:block}
+
+/* scroll & entrance motions (graceful: visible unless js enables .has-anim) */
+.has-anim .frame-reveal{opacity:0;clip-path:inset(0 0 8% 0)}
+.has-anim .frame-reveal.is-in{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .75s var(--ease),clip-path .75s var(--ease)}
+.has-anim .poem-reveal{opacity:0;transform:translateY(10px)}
+.has-anim .poem-reveal.is-in{opacity:1;transform:none;transition:opacity .9s var(--ease) .24s,transform .9s var(--ease) .24s}
+.has-anim .stagger{opacity:0;transform:translateY(14px)}
+.has-anim .stagger.is-in{opacity:1;transform:none;transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.has-anim .reveal{opacity:0;transform:translateY(18px)}
+.has-anim .reveal.is-in{opacity:1;transform:none;transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.has-anim .tier-row{opacity:0;transform:translateX(-28px)}
+.has-anim .tier-row.is-in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.has-anim .pen li{opacity:0;transform:translateY(32px)}
+.has-anim .pen li.is-in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .has-anim .frame-reveal,.has-anim .poem-reveal,.has-anim .stagger,.has-anim .reveal,.has-anim .tier-row,.has-anim .pen li{opacity:1;transform:none;clip-path:none;transition:none}
+  .slide{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="read-bar" id="readBar" aria-hidden="true"></div>
+<div id="page">
+
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-ribbon frame-reveal">
+      <img src="assets/bg/후원_호숫가_산책로.webp" alt="벚꽃 핀 궁궐 호숫가 석등과 산책로">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-poem poem-reveal" lang="zh-Hans">
+        <p>花开有先，春无定主</p>
+        <p>人入有序，尊不论先。</p>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-headbar stagger">
+        <div class="meta"><span>大熙帝國</span><span>·</span><span>경화 17년</span><span>·</span><span>수도 장녕</span></div>
+        <span class="seal" aria-hidden="true">案</span>
+      </div>
+      <h1 class="stagger">입궁 안내서</h1>
+      <p class="sub stagger">대희제국에 오신 걸 환영합니다</p>
+      <p class="lead stagger">대희궁전에서는 후궁들의 암투가 끊이지 않습니다. 궁중이 처음인 분도 헤매지 않도록 <strong>나라의 모습</strong>, <strong>후궁의 서열</strong>, <strong>주요 인물</strong>을 차례로 안내해 드립니다.</p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#world" aria-label="아래 차례로 내려가기">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+  </a>
+</header>
+
+<nav class="mtoc" aria-label="차례 바로가기">
+  <button class="mtoc-btn" type="button" aria-expanded="false" aria-controls="mtocList">
+    <span class="mtoc-cur"><b>一</b>대희제국</span>
+    <span class="mtoc-n">1 / 7</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+  <ol id="mtocList" hidden>
+    <li><a href="#c1"><b>一</b>대희제국</a></li>
+    <li><a href="#c2"><b>二</b>후궁</a></li>
+    <li><a href="#c3"><b>三</b>후계 구도</a></li>
+    <li><a href="#c4"><b>四</b>궁 안팎의 생활</a></li>
+    <li><a href="#rank"><b>五</b>품계와 처분</a></li>
+    <li><a href="#leads"><b>六</b>주요 인물</a></li>
+    <li><a href="#extras"><b>七</b>주변 인물</a></li>
+  </ol>
+</nav>
+
+<section class="world" id="world">
+  <div class="wrap">
+    <nav class="toc" aria-label="차례">
+      <h2>차례</h2>
+      <ol>
+        <li><a href="#c1"><b>一</b><span>대희제국</span></a></li>
+        <li><a href="#c2"><b>二</b><span>후궁</span></a></li>
+        <li><a href="#c3"><b>三</b><span>후계 구도</span></a></li>
+        <li><a href="#c4"><b>四</b><span>궁 안팎의 생활</span></a></li>
+        <li><a href="#rank"><b>五</b><span>품계와 처분</span></a></li>
+        <li><a href="#leads"><b>六</b><span>주요 인물</span></a></li>
+        <li><a href="#extras"><b>七</b><span>주변 인물</span></a></li>
+      </ol>
+    </nav>
+    <div class="chapters">
+      <article class="chapter" id="c1">
+        <span class="k">一</span>
+        <div>
+          <h3>대희제국</h3>
+          <p class="sub">황제 이경연이 다스리는 제국 대희</p>
+          <p class="t">대희는 건국한 지 약 140년이 되었으며 수도는 <strong>장녕</strong>입니다. 지금은 황제가 치세에 붙이는 해의 이름인 연호로 <strong>경화 17년</strong>에 해당합니다. 국경 너머에는 초원 유목 왕국인 <strong>아사란칸국</strong>이 대외 세력으로 자리합니다. 그곳의 공주 아르나가 대희 황실의 <strong>덕비</strong>로 입궁해 있습니다.</p>
+        </div>
+      </article>
+      <article class="chapter" id="c2">
+        <span class="k">二</span>
+        <div>
+          <h3>후궁</h3>
+          <p class="sub">누구든 황제의 배우자가 될 수 있습니다</p>
+          <p class="t">대희에서는 어떤 신분이든&nbsp;<strong>후궁</strong>이 될 수 있습니다. 서열을 뜻하는 <strong>품계</strong>와 호칭, 머무는 공간인 <strong>처소</strong>, 황제의 아낌인 <strong>총애</strong> 역시 황제의 마음에 따라 주어집니다. 다만 현 황제 이경연은 매우 변덕스럽고 괴팍하기에, 사소한 행동 하나라도 조심해야 합니다.</p>
+        </div>
+      </article>
+      <article class="chapter" id="c3">
+        <span class="k">三</span>
+        <div>
+          <h3>후계 구도</h3>
+          <p class="sub">다음 황제가 정해지지 않아 두 가문이 대립하고 있습니다</p>
+          <p class="t">공식 후계자인 <strong>태자</strong>를 정하는 절차인 책봉이 수년째 미루어지고 있습니다. 황후가 낳은 맏아들 영왕 이소헌이 명분에서 크게 앞서며, 귀비의 아들 진왕 이소진은 대안 후보로 꼽힙니다. 황제는 황후의 친정인 <strong>최씨 외척</strong>이 다음 황권까지 쥐는 일을 경계해 결정을 늦추는 중입니다. 조정에서는 황후와 중서령 최문경, 영왕 쪽의 최씨가 <strong>행정과 인사</strong>를 맡고, 귀비와 우위대장군 무정삭, 진왕 쪽의 무씨가 <strong>군사</strong>를 맡습니다. 주변의 시선과 달리 영왕과 진왕 두 형제는 서로를 아끼며 지냅니다.</p>
+        </div>
+      </article>
+      <article class="chapter" id="c4">
+        <span class="k">四</span>
+        <div>
+          <h3>궁 안팎의 생활</h3>
+          <p class="sub">통금과 출입 절차가 엄격합니다</p>
+          <p class="t">수도 장녕의 큰 시장 구역인 <strong>서시</strong>에는 상단과 숙소인 객잔, 약방, 주점이 모여 있으며 정오에 열어 해질녘에 닫습니다. 밤에는 통행금지가 시행되어 어기는 사람을 순찰대인 <strong>순라</strong>가 단속하고, 궁문 역시 때에 맞춰 여닫습니다. 궁 안에는 황제의 <strong>자미전</strong>, 황태후의 장락궁, 황후의 봉의궁이 자리합니다. 후궁의 처소가 모인 구역인 <strong>육궁</strong>은 허가와 동행이 있어야 들어갈 수 있습니다. 후궁이 궁 바깥으로 나설 때도 황후의 허락과 호위가 필요합니다.</p>
+          <figure><img src="assets/bg/담장_월문_벚꽃.webp" alt="벚꽃 핀 담장과 둥근 월문" loading="lazy"></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rank sec" id="rank">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="k">五</span>
+      <div>
+        <h2>품계와 처분</h2>
+        <p class="sub">서열에 따른 궁중 생활과 규율을 어겼을 때의 절차</p>
+      </div>
+      <p class="t">입궁한 뒤의 하루는 맡은 <strong>위계</strong>와 궁 안의 <strong>법도</strong>에 따라 달라집니다. 자리가 높아질수록 처소와 누리는 여건이 넓어지지만, 직위만으로 모든 영향력이 정해지지는 않습니다. 반대로 궁중의 금기나 예법을 어기면 사안의 무게에 따라 <strong>처분</strong>이 뒤따릅니다.</p>
+    </div>
+
+    <h3 class="sub-h">품계별 대우</h3>
+    <ol class="pyramid">
+      <li class="tier-row">
+        <div class="tier t1">
+          <div class="r-col"><img class="crown" src="elements/crown.png" alt=""><div class="r">황후</div></div>
+          <div><p class="t">육궁의 가장 윗자리입니다. 독립 궁전에서 지내며 <strong>육궁 통솔</strong>과 각 처소의 궁인 배치 권한을 가집니다.</p></div>
+          <div class="who"><figure><img src="assets/people/최명휘.webp" alt="" style="object-position:40% 40%"><figcaption>최명휘</figcaption></figure></div>
+        </div>
+        <div class="tier-rail" aria-hidden="true"><span>一</span></div>
+      </li>
+      <li class="tier-row">
+        <div class="tier t2">
+          <div class="r-col"><div class="r">정<span class="d">1</span>품</div></div>
+          <div>
+            <div class="alias">귀비 · 숙비 · 덕비 · 현비</div>
+            <p class="t">독립 궁전과 많은 전속 궁인을 둡니다. 나라에서 받는 급여인 <strong>봉록</strong>이 높으며, 따로 사교 모임을 꾸립니다.</p>
+          </div>
+          <div class="who">
+            <figure><img src="assets/people/무소화.webp" alt="" style="object-position:66% 45%"><figcaption>무소화</figcaption></figure>
+            <figure><img src="assets/people/아르나.webp" alt="" style="object-position:54% 40%"><figcaption>아르나</figcaption></figure>
+          </div>
+        </div>
+        <div class="tier-rail" aria-hidden="true"><span>二</span></div>
+      </li>
+      <li class="tier-row">
+        <div class="tier t3">
+          <div class="r-col"><div class="r">정<span class="d">2</span>품 구빈</div></div>
+          <div>
+            <div class="alias">소의 · 소용 · 소원 · 수의 · 수용 · 수원 · 충의 · 충용 · 충원</div>
+            <p class="t">구빈이라 불리는 아홉 자리입니다. 독립 처소와 전속 궁인이 주어지며 직접 모임을 주최합니다.</p>
+          </div>
+          <div class="who"><figure><img src="assets/people/육연주.webp" alt="" style="object-position:54% 35%"><figcaption>육연주</figcaption></figure></div>
+        </div>
+        <div class="tier-rail" aria-hidden="true"><span>三</span></div>
+      </li>
+      <li class="tier-row">
+        <div class="tier t4">
+          <div class="r-col"><div class="r">정<span class="d">3</span>·<span class="d">4</span>품</div></div>
+          <div>
+            <div class="alias">정3품 첩여 · 정4품 미인</div>
+            <p class="t">중소 규모의 처소에서 지냅니다. 전속 궁인을 두되 그 수가 제한되어 있습니다.</p>
+          </div>
+          <div class="who"><figure><img src="assets/people/유채영.webp" alt="" style="object-position:58% 40%"><figcaption>유채영</figcaption></figure></div>
+        </div>
+        <div class="tier-rail" aria-hidden="true"><span>四</span></div>
+      </li>
+      <li class="tier-row">
+        <div class="tier t5">
+          <div class="r-col"><div class="r">정<span class="d">5</span>·<span class="d">6</span>품</div></div>
+          <div>
+            <div class="alias">정5품 재인 · 정6품 보림</div>
+            <p class="t">작은 처소를 배정받습니다. 시중드는 궁인이 적거나 다른 처소와 함께 쓰기도 합니다.</p>
+          </div>
+          <div class="who"><figure><img src="assets/people/하연비.webp" alt="" style="object-position:64% 35%"><figcaption>하연비</figcaption></figure></div>
+        </div>
+        <div class="tier-rail" aria-hidden="true"><span>五</span></div>
+      </li>
+      <li class="tier-row">
+        <div class="tier t6">
+          <div class="r-col"><div class="r">정<span class="d">7</span>·<span class="d">8</span>품</div></div>
+          <div>
+            <div class="alias">정7품 어녀 · 정8품 채녀</div>
+            <p class="t">다른 이와 거처를 함께 쓸 수 있는 하위 자리입니다. 봉록이 낮고 행사할 수 있는 권한도 제한됩니다.</p>
+          </div>
+          <div class="who"></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="factors">
+      <div>
+        <h3 class="sub-h">대우를 가르는 요소</h3>
+        <p class="pull">품계가 높다고 해서 곧바로 궁 안의 힘까지 보장되지는 않습니다</p>
+      </div>
+      <div class="cards">
+        <p><strong>승급</strong>은 총애와 공적, 평소 품행, 황실에 대한 기여, 정치적 고려를 두루 따져 정하며 황제의 최종 승인인 재가가 있어야 이루어집니다.</p>
+        <p>개인의 <strong>재력</strong>은 봉록 외에 황실이 내리는 하사품, 친정의 지원, 개인이 모은 사재가 더해져 결정되므로 서열과 따로 움직입니다.</p>
+        <p>예법상 <strong>상급 후궁</strong>은 아랫사람보다 앞서고 자기 처소 궁인을 지휘할 수 있지만, 다른 처소의 궁인이나 하급 후궁에게 마음대로 중벌을 내릴 수는 없습니다.</p>
+        <p>황제가 어느 처소를 자주 찾느냐가 <strong>총애</strong>의 척도가 되며, 이는 처소에 대한 대우와 궁인의 태도, 하사품에 드러나지만 그만큼 시기와 견제도 함께 따라옵니다.</p>
+      </div>
+      <p class="sum">결국 궁 안의 실제 입지는 품계 하나가 아니라 총애, 혈연, 가문 배경인 문벌, 재력, 정보망, 평판이 각기 영향을 줍니다.</p>
+    </div>
+
+    <div class="process">
+      <h3 class="sub-h">처분이 내려지는 과정</h3>
+      <div class="chain">
+        <div class="node"><b>상궁 · 처소 관리자</b><span>사소한 다툼은 궁중 실무를 맡는 상궁이나 처소 관리자가 먼저 처리합니다.</span></div>
+        <div class="arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+        <div class="node"><b>황후</b><span>궁 안의 잘못을 따져 벌을 내리는 권한은 원칙적으로 <strong>황후</strong>에게 있습니다.</span></div>
+        <div class="arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+        <div class="node top"><b>황제</b><span>사안이 중대할 때는 <strong>황제</strong>가 직접 결정합니다.</span></div>
+      </div>
+      <p class="chain-note">승진과 강등에는 적법한 권한과 명분이 필요합니다.</p>
+      <div class="warns">
+        <p class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><span>황제가 아닌 사람과 <strong>은밀한 관계</strong>를 맺은 사실이 드러나면 처분 대상이 되며, 소문만으로도 큰 약점이 됩니다.</span></p>
+        <p class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><span>때로는 남의 <strong>모함</strong>에 휘말려 지위를 잃는 폐위급 위기에 놓이기도 합니다.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="penalty">
+    <div class="wrap">
+      <h3>처분의 다섯 단계</h3>
+      <ol class="pen">
+        <li class="p1" style="--n:1"><img src="elements/pen_1.png" alt=""><i>하나</i><b>금족</b><span>처소 밖 출입을 금지하는 처분입니다.</span></li>
+        <li class="p2" style="--n:2"><img src="elements/pen_2.png" alt=""><i>둘</i><b>감봉</b><span>나라에서 받는 녹봉을 깎는 처분입니다.</span></li>
+        <li class="p3" style="--n:3"><img src="elements/pen_3.png" alt=""><i>셋</i><b>강등</b><span>현재 맡은 품계를 아래로 낮추는 처분입니다.</span></li>
+        <li class="p4" style="--n:4"><img src="elements/pen_4.png" alt=""><i>넷</i><b>냉궁 유폐</b><span>외진 궁에 가두어 두는 처분입니다.</span></li>
+        <li class="p5" style="--n:5"><img src="elements/pen_5.png" alt=""><i>다섯</i><b>폐서인</b><span>후궁 신분을 빼앗고 평민으로 내리는 처분입니다.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="leads sec" id="leads">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="k">六</span>
+      <div>
+        <h2>주요 인물</h2>
+        <p class="sub">대희 궁정을 이끄는 열 사람의 위치와 바람</p>
+      </div>
+      <p class="t">대희 궁정의 흐름은 서로 다른 뜻을 품은 사람들이 맞물리며 만들어집니다. <strong>황실 어른</strong>, <strong>황자와 공주</strong>, <strong>후궁</strong> 모두 저마다의 성품과 목표를 지니고 있습니다.</p>
+    </div>
+
+    <div class="cast" data-cast="">
+      <div class="cast-list" role="tablist" aria-label="주요 인물" aria-orientation="vertical">
+        <span class="grp" aria-hidden="true">황실 어른</span>
+        <button role="tab" id="tab-1" aria-controls="pan-1" aria-selected="true" tabindex="0">이경연</button>
+        <button role="tab" id="tab-2" aria-controls="pan-2" aria-selected="false" tabindex="-1">최명휘</button>
+        <button role="tab" id="tab-3" aria-controls="pan-3" aria-selected="false" tabindex="-1">무소화</button>
+        <span class="grp" aria-hidden="true">황자와 공주</span>
+        <button role="tab" id="tab-4" aria-controls="pan-4" aria-selected="false" tabindex="-1">이소헌</button>
+        <button role="tab" id="tab-5" aria-controls="pan-5" aria-selected="false" tabindex="-1">이소진</button>
+        <button role="tab" id="tab-6" aria-controls="pan-6" aria-selected="false" tabindex="-1">이소령</button>
+        <span class="grp" aria-hidden="true">후궁</span>
+        <button role="tab" id="tab-7" aria-controls="pan-7" aria-selected="false" tabindex="-1">아르나</button>
+        <button role="tab" id="tab-8" aria-controls="pan-8" aria-selected="false" tabindex="-1">육연주</button>
+        <button role="tab" id="tab-9" aria-controls="pan-9" aria-selected="false" tabindex="-1">하연비</button>
+        <button role="tab" id="tab-10" aria-controls="pan-10" aria-selected="false" tabindex="-1">유채영</button>
+      </div>
+      <div class="stage">
+        <div class="slides">
+          <article class="slide is-on" role="tabpanel" id="pan-1" aria-labelledby="tab-1">
+            <img src="assets/people/이경연.webp" alt="이경연" style="object-position:50% 30%">
+            <h3>이경연</h3><p class="who">45세, 자미전에 머무는 대희의 황제</p>
+            <p class="t">학식과 품위를 갖추고 있으며 가족을 아끼는 마음은 진심이지만, 질서와 통제에 깊이 집착하는 편입니다. 이따금 변덕스럽고 괴팍한 면모를 드러내기도 합니다. 황권을 안정시키고 외척을 견제하며 흔들리지 않는 후계 질서를 세우려 합니다.</p>
+            <p class="rumor">골동품을 살피듯 진지하게 자녀 선물을 고르다가 엉뚱한 물건을 내린다는 이야기가 전해집니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-2" aria-labelledby="tab-2" aria-hidden="true">
+            <img src="assets/people/최명휘.webp" alt="최명휘" style="object-position:50% 32%" loading="lazy">
+            <h3>최명휘</h3><p class="who">42세, 봉의궁에 머무는 황후이자 영왕과 공주의 어머니이며 최문경의 여동생</p>
+            <p class="t">공정함을 좇는 완벽주의자이지만, 신분에 따라 사람을 차별하는 태도를 공정으로 여긴다는 점은 스스로 알지 못합니다. 육궁의 질서를 유지하고 자녀들을 지키려 합니다.</p>
+            <p class="rumor">단 음식을 즐겨 찾고, 사적인 칭찬을 들으면 도리어 말수가 줄어든다고 알려졌습니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-3" aria-labelledby="tab-3" aria-hidden="true">
+            <img src="assets/people/무소화.webp" alt="무소화" style="object-position:50% 38%" loading="lazy">
+            <h3>무소화</h3><p class="who">38세, 소화궁에 머무는 귀비이자 진왕의 어머니이며 무정삭의 여동생</p>
+            <p class="t">화려하고 직설적인 성품이며 제 사람이라 여긴 이에게는 정이 깊습니다. 황제의 총애와 자신의 위신을 지키고 아들 진왕을 보호하고자 합니다.</p>
+            <p class="rumor">투호나 바둑 같은 사소한 승부에도 쉬이 물러서지 않고 재대결을 청한다는 말이 오갑니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-4" aria-labelledby="tab-4" aria-hidden="true">
+            <img src="assets/people/이소헌.webp" alt="이소헌" style="object-position:50% 18%" loading="lazy">
+            <h3>이소헌</h3><p class="who">24세, 경명전에 머무는 영왕</p>
+            <p class="t">배우기를 즐기고 매사에 신중하지만, 사적인 자리에서는 서툰 모습을 보입니다. 주변의 기대에 부응하며 가족을 지키려 하나 남의 기대를 앞세우다 흔들리곤 합니다.</p>
+            <p class="rumor">책에 빠지면 끼니도 잊고, 학문 이야기가 시작되면 좀체 끝나지 않는다는 평이 자자합니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-5" aria-labelledby="tab-5" aria-hidden="true">
+            <img src="assets/people/이소진.webp" alt="이소진" style="object-position:50% 30%" loading="lazy">
+            <h3>이소진</h3><p class="who">22세, 궁 밖 진왕부에서 지내는 진왕</p>
+            <p class="t">활달하고 능청스러운 성격으로 무예와 말타기에 능하며, 형과 비교되는 일에는 예민해도 형을 원망하지는 않습니다. 자유와 자신의 능력을 인정받는 일, 그리고 가족의 안위를 바랍니다.</p>
+            <p class="rumor">저잣거리 음식을 몹시 즐기며, 소소한 내기라면 마다하지 않는다는 풍문이 들려옵니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-6" aria-labelledby="tab-6" aria-hidden="true">
+            <img src="assets/people/이소령.webp" alt="이소령" style="object-position:50% 30%" loading="lazy">
+            <h3>이소령</h3><p class="who">21세, 대희 황실의 영안공주</p>
+            <p class="t">재치가 있고 반항적인 기질을 지녔으며 논리의 허점을 잘 찾아냅니다. 혼인과 삶을 스스로 고를 권리를 원하며 바깥세상을 동경합니다.</p>
+            <p class="rumor">직접 쓴 인형극 대본에 궁중 사람들의 모습이 은근히 담겨 있다는 소문이 퍼져 있습니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-7" aria-labelledby="tab-7" aria-hidden="true">
+            <img src="assets/people/아르나.webp" alt="아르나" style="object-position:50% 32%" loading="lazy">
+            <h3>아르나</h3><p class="who">34세, 함녕궁에 머무는 덕비이자 아사란칸국의 공주</p>
+            <p class="t">독립적이고 과묵한 성품이며 말타기와 활쏘기에 익숙합니다. 다만 한 번 친해지면 의외로 능청스럽고 장난스러운 면모를 보입니다. 고향과 자신의 정체성을 지키면서 궁 안에서의 자유를 누리고 싶어 합니다.</p>
+            <p class="rumor">가까워지면 의외로 능청스럽고 장난스러우며, 작은 동물 앞에서 말이 많아진다고들 합니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-8" aria-labelledby="tab-8" aria-hidden="true">
+            <img src="assets/people/육연주.webp" alt="육연주" style="object-position:50% 28%" loading="lazy">
+            <h3>육연주</h3><p class="who">29세, 연화전에 머무는 정2품 소용</p>
+            <p class="t">사교적이고 눈치가 빠르며, 상인과 이어져 정보를 중개하는 역할을 합니다. 믿을 수 있는 관계와 안정된 자신의 자리를 원합니다.</p>
+            <p class="rumor">누구에게나 꼭 어울리는 색과 향을 기막히게 골라낸다는 평이 심심치 않게 들립니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-9" aria-labelledby="tab-9" aria-hidden="true">
+            <img src="assets/people/하연비.webp" alt="하연비" style="object-position:50% 28%" loading="lazy">
+            <h3>하연비</h3><p class="who">26세, 청죽헌에 머무는 정5품 재인</p>
+            <p class="t">몰락한 귀족 가문 출신의 문인으로, 세상을 대하는 태도가 냉소적입니다. 궁 안에서 출세하여 가문의 명예를 되찾는 것이 목표입니다.</p>
+            <p class="rumor">통속 연애소설을 몰래 읽다 들켜도 문학 연구라 우긴다고 알려졌으나 본인은 부정하고 있습니다.</p>
+          </article>
+          <article class="slide" role="tabpanel" id="pan-10" aria-labelledby="tab-10" aria-hidden="true">
+            <img src="assets/people/유채영.webp" alt="유채영" style="object-position:50% 32%" loading="lazy">
+            <h3>유채영</h3><p class="who">27세, 영춘각에 머무는 정4품 미인</p>
+            <p class="t">허영심과 질투가 많고, 강한 사람에게는 약하고 약한 사람에게는 강하게 구는 태도를 보입니다. 높은 품계와 화려한 생활, 그리고 남들의 인정을 바랍니다.</p>
+            <p class="rumor">앵무새를 기르고 있지만, 새 놀이에는 금세 싫증을 낸다는 소문이 돌고 있습니다.</p>
+          </article>
+        </div>
+        <div class="stage-nav">
+          <span class="count" data-count="" aria-live="polite">1 / 10</span>
+          <button type="button" data-step="-1" aria-label="이전 인물"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button type="button" data-step="1" aria-label="다음 인물"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="extras sec" id="extras">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="k">七</span>
+      <div>
+        <h2>주변 인물</h2>
+        <p class="sub">황실 어른과 관료, 궁내와 저자의 여덟 사람</p>
+      </div>
+      <p class="t">궁중은 후궁들뿐만 아니라 <strong>권력층</strong>과 궁을 지키는 <strong>실무자</strong>, <strong>서시의 인물</strong>이 함께 엮이는 곳입니다. 대희 안팎에서 각자의 역할을 맡아 궁을 단단히 받치는 사람들입니다.</p>
+    </div>
+    <ul class="roll">
+      <li><img src="assets/people/왕정의.webp" alt="" style="object-position:50% 45%" loading="lazy"><b>왕정의</b><span>황태후로, 장락궁에 머무는 보수적이고 노련한 어른입니다.<em class="rumor">화초를 가꾸는 손길과 달리 젊은 시절에는 말을 몹시 잘 탔다는 소문이 궁 안에 돕니다.</em></span></li>
+      <li><img src="assets/people/최문경.webp" alt="" style="object-position:38% 40%" loading="lazy"><b>최문경</b><span>중서령으로, 황후의 오라비이며 영왕을 지지합니다.<em class="rumor">틈이 나면 도장을 직접 새긴다는 이야기가 아는 이들 사이에서 조용히 회자됩니다.</em></span></li>
+      <li><img src="assets/people/무정삭.webp" alt="" style="object-position:55% 30%" loading="lazy"><b>무정삭</b><span>우위대장군으로, 귀비의 오라비이자 원칙을 따르는 무인입니다.<em class="rumor">우위대장군이라는 직함과 달리 작은 나무 장난감을 잘 만든다는 소문이 있습니다.</em></span></li>
+      <li><img src="assets/people/서영란.webp" alt="" style="object-position:64% 35%" loading="lazy"><b>서영란</b><span>상궁국 책임 상궁으로, 엄격하고 공정한 성품입니다.<em class="rumor">궁 안의 망가진 물건이 어느새 말끔히 고쳐져 있다면 대개 그녀의 손길로 여겨집니다.</em></span></li>
+      <li><img src="assets/people/배성후.webp" alt="" style="object-position:62% 30%" loading="lazy"><b>배성후</b><span>궁내무관으로, 궁궐의 경비를 맡고 있습니다.<em class="rumor">취향이나 버릇은커녕 그에 관해 궁 안에 떠도는 이야기 자체가 좀처럼 들리지 않습니다.</em></span></li>
+      <li><img src="assets/people/사문기.webp" alt="" style="object-position:44% 30%" loading="lazy"><b>사문기</b><span>금현방 주인으로, 여러 소식을 다루는 정보상입니다.<em class="rumor">이름 없는 재주꾼을 찾아내 남모르게 후원하고 있다는 말이 간간이 새어 나옵니다.</em></span></li>
+      <li><img src="assets/people/송금란.webp" alt="" style="object-position:48% 35%" loading="lazy"><b>송금란</b><span>서시의 큰 상인인 거상으로, 계약을 중시합니다.<em class="rumor">요리와 희귀 향신료에 남다른 관심을 품고 있다는 이야기가 곳곳에서 전해지고 있습니다.</em></span></li>
+      <li><img src="assets/people/백유선.webp" alt="" style="object-position:64% 40%" loading="lazy"><b>백유선</b><span>의원으로, 약방에 몸담은 원칙 있는 명의입니다.<em class="rumor">약초마다 이름을 붙여 주고 성장일지까지 적는다는 소문이 알음알음 번지고 있습니다.</em></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo_hanja.png" alt="大熙宮傳">
+    <p>대희궁전 : 후궁으로 살아남기</p>
+  </div>
+</footer>
+
+</div>
+<script>
+/* character tabs: one box, constant height; click, prev/next, and arrow keys on the tab list */
+(function () {
+  function box() { return document.querySelector('[data-cast]'); }
+  function tabs() { return Array.prototype.slice.call(box().querySelectorAll('[role=tab]')); }
+  function current() { var t = tabs(); for (var i = 0; i < t.length; i++) if (t[i].getAttribute('aria-selected') === 'true') return i; return 0; }
+  function show(i, focus) {
+    var t = tabs(), n = t.length; i = ((i % n) + n) % n;
+    t.forEach(function (tab, k) {
+      var on = k === i, pan = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      pan.classList.toggle('is-on', on);
+      if (on) pan.removeAttribute('aria-hidden'); else pan.setAttribute('aria-hidden', 'true');
+    });
+    var c = box().querySelector('[data-count]'); if (c) c.textContent = (i + 1) + ' / ' + n;
+    if (focus) t[i].focus();
+    var l = t[i].parentNode;
+    if (l.scrollWidth > l.clientWidth) l.scrollLeft = t[i].offsetLeft - (l.clientWidth - t[i].offsetWidth) / 2;
+  }
+  window.daehuiCast = { show: show, current: current };
+  document.addEventListener('click', function (e) {
+    if (!box()) return;
+    var tab = e.target.closest('[data-cast] [role=tab]');
+    if (tab) { show(tabs().indexOf(tab)); return; }
+    var step = e.target.closest('[data-cast] [data-step]');
+    if (step) show(current() + Number(step.getAttribute('data-step')));
+  });
+  document.addEventListener('keydown', function (e) {
+    var tab = e.target.closest && e.target.closest('[data-cast] [role=tab]');
+    if (!tab || e.target.isContentEditable) return;
+    var i = current(), map = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs().length - 1 };
+    if (e.key in map) { e.preventDefault(); show(map[e.key], true); }
+  });
+  var sx = null, sy = 0;
+  document.addEventListener('touchstart', function (e) {
+    var s = e.target.closest && e.target.closest('[data-cast] .slides');
+    sx = s ? e.touches[0].clientX : null; sy = s ? e.touches[0].clientY : 0;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current() + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  if (box()) show(current());
+})();
+
+/* mobile contents: tap the bar to open the full list, pick one to close it */
+(function () {
+  var nav = document.querySelector('.mtoc'); if (!nav) return;
+  var btn = nav.querySelector('.mtoc-btn'), list = nav.querySelector('ol');
+  function set(open) { list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function () { set(list.hidden); });
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (!list.hidden && !nav.contains(e.target)) set(false); });
+})();
+
+/* mobile: nudge the cast card once when it first comes into view, to show it swipes */
+(function(){
+  var stage = document.querySelector('[data-cast] .stage');
+  if (!stage || !('IntersectionObserver' in window) || new URLSearchParams(location.search).get('static') === '1') return;
+  if (!matchMedia('(max-width:760px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    setTimeout(function(){ stage.classList.add('nudge'); }, 400);
+  }, {threshold:.6});
+  io.observe(stage);
+})();
+
+/* motions 1-7: hero entrance, scroll reveal, toc scrollspy, pyramid cascade, penalty rise, reading bar */
+(function () {
+  var bar = document.getElementById('readBar');
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"], .mtoc a[href^="#"]'));
+  var targets = tocLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+  function updateScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (bar && max > 0) {
+      var p = Math.max(0, Math.min(1, window.scrollY / max));
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    if (targets.length) {
+      var y = window.scrollY + Math.min(260, window.innerHeight * 0.32);
+      var active = targets[0];
+      for (var i = 0; i < targets.length; i++) {
+        if (targets[i].offsetTop <= y) active = targets[i];
+      }
+      tocLinks.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + active.id;
+        if (on && !a.classList.contains('is-cur') && a.closest('.mtoc')) {
+          var nav = a.closest('.mtoc'), items = nav.querySelectorAll('a');
+          nav.querySelector('.mtoc-cur').innerHTML = a.innerHTML;
+          nav.querySelector('.mtoc-n').textContent = (Array.prototype.indexOf.call(items, a) + 1) + ' / ' + items.length;
+        }
+        a.classList.toggle('is-cur', on);
+      });
+    }
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { updateScroll(); ticking = false; });
+  }, { passive: true });
+  updateScroll();
+
+  var isStatic = new URLSearchParams(location.search).get('static') === '1';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isStatic || reduced || !('IntersectionObserver' in window)) return;
+
+  document.body.classList.add('has-anim');
+
+  /* 1. hero entrance */
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      document.querySelectorAll('.frame-reveal, .poem-reveal').forEach(function (el) { el.classList.add('is-in'); });
+      document.querySelectorAll('.stagger').forEach(function (el, i) {
+        setTimeout(function () { el.classList.add('is-in'); }, 110 + i * 95);
+      });
+    });
+  });
+
+  /* 2. chapters, section heads, cards, supporting cast reveal */
+  var revTargets = document.querySelectorAll('.chapter, .sec-head, .factors .cards p, .process .node, .process .warn, .roll li');
+  revTargets.forEach(function (el) { el.classList.add('reveal'); });
+  var revIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in');
+      revIO.unobserve(en.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+  revTargets.forEach(function (el) { revIO.observe(el); });
+
+  /* 4. 6-tier rank staircase cascade */
+  var pyr = document.querySelector('.pyramid');
+  if (pyr) {
+    var rows = Array.prototype.slice.call(pyr.querySelectorAll('.tier-row'));
+    var pyrIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        rows.forEach(function (r, idx) {
+          setTimeout(function () { r.classList.add('is-in'); }, idx * 85);
+        });
+        pyrIO.unobserve(pyr);
+      });
+    }, { threshold: 0.12 });
+    pyrIO.observe(pyr);
+  }
+
+  /* 5. 5-step punishment rise */
+  var pen = document.querySelector('.pen');
+  if (pen) {
+    var items = Array.prototype.slice.call(pen.querySelectorAll('li'));
+    var penIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        items.forEach(function (li, idx) {
+          setTimeout(function () { li.classList.add('is-in'); }, idx * 95);
+        });
+        penIO.unobserve(pen);
+      });
+    }, { threshold: 0.15 });
+    penIO.observe(pen);
+  }
+})();
+</script>
+
+
+
+</body></html>
